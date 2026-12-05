@@ -1,7 +1,9 @@
 package com.example.notesapp_apv_czg.data
 
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -75,5 +77,24 @@ class NoteStreamingImporterExporterTest {
         val input = ByteArrayInputStream(data)
         val importedCount = importerExporter.importNotes(input)
         assertEquals(2, importedCount)
+    }
+
+    @Test
+    fun `an invalid backup leaves existing notes available for recovery`() = runBlocking {
+        val dao = InMemoryNoteDao()
+        dao.insert(Note(title = "Existing", description = "Keep this"))
+        val backup = NoteStreamingImporterExporter(dao, NoopLogger())
+
+        val invalid = "{invalid json]".byteInputStream()
+        val failure = runCatching { backup.importNotes(invalid) }
+        assertTrue(failure.isFailure)
+        assertEquals(listOf("Existing"), dao.inserted.map { it.title })
+
+        val exported = ByteArrayOutputStream()
+        assertEquals(1, backup.exportNotes(exported))
+        val restoredDao = InMemoryNoteDao()
+        val restoredBackup = NoteStreamingImporterExporter(restoredDao, NoopLogger())
+        assertEquals(1, restoredBackup.importNotes(exported.toByteArray().inputStream()))
+        assertEquals("Keep this", restoredDao.inserted.single().description)
     }
 }
