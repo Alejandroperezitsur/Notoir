@@ -19,6 +19,8 @@ private class InMemoryNoteDao : NoteDao {
             .take(limit)
     }
     override fun getAllTasks() = getAllNotes()
+    override suspend fun getPendingTasksForReminders(): List<Note> =
+        inserted.filter { it.isTask && !it.isCompleted && it.dueDateMillis != null }
     override fun getFavorites() = getAllNotes()
     override fun search(q: String) = getAllNotes()
     override suspend fun getById(id: Long): Note? = inserted.find { it.id == id }
