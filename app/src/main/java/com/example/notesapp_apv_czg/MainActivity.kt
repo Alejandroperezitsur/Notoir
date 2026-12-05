@@ -20,6 +20,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.example.notesapp_apv_czg.broadcastreceivers.NotificationReceiver
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -176,7 +178,8 @@ class MainActivity : FragmentActivity() {
                                                 appLockManager.onAuthenticated()
                                                 onResult(true)
                                             }
-                                            is BiometricAuthenticator.AuthResult.Failed -> {
+                                            is BiometricAuthenticator.AuthResult.Failed,
+                                            BiometricAuthenticator.AuthResult.LockedOut -> {
                                                 lastAuthFailed = true
                                                 onResult(false)
                                             }

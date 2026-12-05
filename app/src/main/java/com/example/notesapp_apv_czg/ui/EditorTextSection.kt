@@ -35,8 +35,8 @@ import com.example.notesapp_apv_czg.R
 
 @Composable
 fun EditorTextSection(
-    title: String,
-    onTitleChange: (String) -> Unit,
+    title: TextFieldValue,
+    onTitleChange: (TextFieldValue) -> Unit,
     description: TextFieldValue,
     onDescriptionChange: (TextFieldValue) -> Unit,
     isLocked: Boolean,
@@ -70,8 +70,8 @@ fun EditorTextSection(
 
 @Composable
 private fun TitleTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
@@ -95,7 +95,7 @@ private fun TitleTextField(
                 .fillMaxWidth()
                 .padding(16.dp),
             decorationBox = { innerTextField ->
-                if (value.isEmpty()) {
+                if (value.text.isEmpty()) {
                     Text(
                         text = stringResource(R.string.title),
                         style = MaterialTheme.typography.headlineSmall.copy(

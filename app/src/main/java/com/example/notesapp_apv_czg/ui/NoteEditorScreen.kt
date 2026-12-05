@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -175,8 +176,8 @@ fun NoteEditorScreen(
     }
 
     LaunchedEffect(errorMessage) {
-        if (errorMessage != null) {
-            snackbarHostState.showSnackbar(errorMessage)
+        errorMessage?.let { message ->
+            snackbarHostState.showSnackbar(message)
             viewModel.clearErrorMessage()
         }
     }
@@ -457,8 +458,7 @@ fun NoteEditorScreen(
                         }
                     },
                     containerColor = ColorTokens.success,
-                    contentColor = MaterialTheme.colorScheme.onTertiary,
-                    enabled = !isSaving
+                    contentColor = MaterialTheme.colorScheme.onTertiary
                 ) {
                     Icon(
                         Icons.Default.Save,

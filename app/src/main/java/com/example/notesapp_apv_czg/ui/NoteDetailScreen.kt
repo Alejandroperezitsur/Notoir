@@ -109,14 +109,12 @@ fun NoteDetailScreen(
                             if (note != null) {
                                 if (!note.isLocked || vault is VaultState.Unlocked) {
                                     onEdit(note.id)
-                                    val hapticLocal = LocalHapticFeedback.current
-                                    hapticLocal.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 } else {
                                     onRequestUnlock { success ->
                                         if (success) {
                                             onEdit(note.id)
-                                            val hapticLocal = LocalHapticFeedback.current
-                                            hapticLocal.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         }
                                     }
                                 }
