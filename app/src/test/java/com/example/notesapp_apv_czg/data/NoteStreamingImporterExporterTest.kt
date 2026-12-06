@@ -89,7 +89,7 @@ class NoteStreamingImporterExporterTest {
         dao.insert(Note(title = "Existing", description = "Keep this"))
         val backup = NoteStreamingImporterExporter(dao, NoopLogger())
 
-        val invalid = """{"title":"Partial"}""" + "\n{invalid json]".byteInputStream()
+        val invalid = ("""{"title":"Partial"}""" + "\n{invalid json]").byteInputStream()
         val failure = runCatching { backup.importNotes(invalid) }
         assertTrue(failure.isFailure)
         assertEquals(listOf("Existing"), dao.inserted.map { it.title })
