@@ -5,7 +5,7 @@ import java.io.OutputStream
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.delay
+import com.google.gson.JsonParser
 
 class NoteStreamingImporterExporter(
     private val noteDao: NoteDao,
@@ -24,8 +24,8 @@ class NoteStreamingImporterExporter(
                 if (batch.isEmpty()) {
                     break
                 }
-                for (note in batch) {
-                    val json = gson.toJson(note)
+                for (note in batch.filterNot { it.isLocked }) {
+                    val json = gson.toJson(note.copy(attachmentUris = emptyList(), attachmentDescriptions = emptyList()))
                     writer.write(json)
                     writer.newLine()
                     count++
@@ -54,18 +54,20 @@ class NoteStreamingImporterExporter(
     suspend fun importNotes(input: InputStream): Int = withContext(Dispatchers.IO) {
         val reader = input.bufferedReader()
         var count = 0
-        val delayEvery = 25
+        val notes = mutableListOf<Note>()
         try {
             while (true) {
                 val line = reader.readLine() ?: break
                 if (line.isBlank()) continue
-                val note = gson.fromJson(line, Note::class.java)
-                noteDao.insert(note.copy(id = 0))
-                count++
-                if (count % delayEvery == 0) {
-                    delay(5)
-                }
+                val record = JsonParser.parseString(line).asJsonObject
+                val title = record.get("title")
+                require(title != null && title.isJsonPrimitive && title.asJsonPrimitive.isString)
+                val note = gson.fromJson(record, Note::class.java)
+                require(!note.isLocked) { "Las notas bloqueadas requieren la clave del dispositivo original" }
+                notes.add(note.copy(id = 0, attachmentUris = emptyList(), attachmentDescriptions = emptyList(), tags = record.getAsJsonArray("tags")?.map { it.asString } ?: emptyList()))
             }
+            noteDao.insertBackup(notes)
+            count = notes.size
             logger.info(
                 event = "notes_import_success",
                 data = mapOf("count" to count.toString())

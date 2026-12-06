@@ -418,6 +418,7 @@ fun NoteListScreen(
                     )
                 },
                 actions = {
+                    NoteBackupMenu()
                     IconButton(onClick = onOpenThemeSettings) {
                         Icon(
                             imageVector = Icons.Default.Palette,

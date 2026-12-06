@@ -32,6 +32,8 @@ private class InMemoryNoteDao : NoteDao {
         return nextId
     }
 
+    override suspend fun insertBackup(notes: List<Note>) { notes.forEach { insert(it) } }
+
     override suspend fun update(note: Note) {
         val index = inserted.indexOfFirst { it.id == note.id }
         if (index >= 0) {
@@ -87,7 +89,7 @@ class NoteStreamingImporterExporterTest {
         dao.insert(Note(title = "Existing", description = "Keep this"))
         val backup = NoteStreamingImporterExporter(dao, NoopLogger())
 
-        val invalid = "{invalid json]".byteInputStream()
+        val invalid = """{"title":"Partial"}""" + "\n{invalid json]".byteInputStream()
         val failure = runCatching { backup.importNotes(invalid) }
         assertTrue(failure.isFailure)
         assertEquals(listOf("Existing"), dao.inserted.map { it.title })
