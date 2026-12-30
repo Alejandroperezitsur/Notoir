@@ -1,0 +1,41 @@
+{
+  "name": "notoir-web",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alejandro Pérez Vázquez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alejandroperezitsur/Notoir.git"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "dexie": "^4.4.2",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sonner": "^2.0.7",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vite": "^7.2.4",
+    "vitest": "^5.1.2",
+    "fake-indexeddb": "^6.2.5"
+  }
+}

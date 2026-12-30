@@ -1,3 +1,5 @@
+import org.gradle.api.tasks.Delete
+
 buildscript {
     repositories {
         google()
@@ -16,6 +18,6 @@ allprojects {
     }
 }
 
-tasks.register("clean", Delete) {
+tasks.register("clean", Delete::class.java) {
     delete(rootProject.buildDir)
 }
