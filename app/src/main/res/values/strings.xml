@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Notoir</string>
+    <string name="note_title">Título</string>
+    <string name="note_content">Contenido</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="new_note">Nueva nota</string>
+    <string name="no_notes">No hay notas aún</string>
+</resources>
